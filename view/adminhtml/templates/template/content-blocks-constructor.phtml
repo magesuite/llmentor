@@ -1,0 +1,57 @@
+<?php
+/** @var \MageSuite\Llmentor\Block\Adminhtml\Template\Edit\ContentBlocksConstructor $block */
+$initialBlocks = $block->getInitialBlocks();
+$categoryOptions = $block->getCategoryOptionsJson();
+$productSearchUrl = $block->getProductSearchUrl();
+$contentStatusUrl = $block->getContentStatusUrl();
+$storesJson = $block->getStoresJson();
+$defaultBlockStoreId = $block->getDefaultBlockStoreId();
+$currentStoreId = $block->getCurrentStoreId();
+?>
+<div id="llmentor-status-bar" class="llmentor-status-bar llmentor-status-bar--loading" data-status-url="<?= $escaper->escapeHtmlAttr($contentStatusUrl) ?>">
+    <span class="llmentor-status-bar__label"><?= $escaper->escapeHtml(__('Content status:')) ?></span>
+    <span class="llmentor-status-bar__value"><?= $escaper->escapeHtml(__('Loading...')) ?></span>
+</div>
+<div id="llmentor-content-blocks-app"
+     class="llmentor-content-blocks"
+     data-initial-blocks="<?= $escaper->escapeHtmlAttr($initialBlocks) ?>"
+     data-category-options="<?= $escaper->escapeHtmlAttr($categoryOptions) ?>"
+     data-all-categories-label="<?= $escaper->escapeHtmlAttr(__('All categories')) ?>"
+     data-product-search-url="<?= $escaper->escapeHtmlAttr($productSearchUrl) ?>"
+     data-choose-products-label="<?= $escaper->escapeHtmlAttr(__('Choose products')) ?>"
+     data-stores='<?= $escaper->escapeHtmlAttr($storesJson) ?>'
+     data-default-block-store-id="<?= (int) $defaultBlockStoreId ?>"
+     data-template-store-id="<?= (int) $currentStoreId ?>"
+     data-block-preview-url="<?= $escaper->escapeHtmlAttr($block->getBlockPreviewUrl()) ?>"
+     data-remove-block-confirm="<?= $escaper->escapeHtmlAttr(__('Are you sure you want to remove this block?')) ?>"
+>
+    <div class="llmentor-content-blocks__layout">
+        <?= $block->getChildHtml('sidebar') ?>
+        <main class="llmentor-content-blocks__main">
+            <div class="llmentor-content-blocks__dropzone" id="llmentor-dropzone">
+                <p class="llmentor-content-blocks__dropzone-placeholder" id="llmentor-dropzone-placeholder">
+                    <?= $escaper->escapeHtml(__('Drag blocks here or click in the sidebar')) ?>
+                </p>
+                <div class="llmentor-content-blocks__blocks" id="llmentor-blocks-container"></div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<?= $block->getChildHtml('paragraph_modal') ?>
+<?= $block->getChildHtml('category_modal') ?>
+<?= $block->getChildHtml('product_modal') ?>
+<?= $block->getChildHtml('product_picker_modal') ?>
+<?= $block->getChildHtml('block_preview_modal') ?>
+
+<script type="text/x-magento-init">
+{
+    "*": {
+        "MageSuite_Llmentor/js/content-blocks-constructor": {}
+    }
+}
+</script>
+<!-- @todo remove when "UI components" will support such initialization -->
+<script>
+    require('mage/apply/main').apply();
+</script>

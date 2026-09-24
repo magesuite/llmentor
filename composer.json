@@ -4,9 +4,6 @@
     "homepage": "https://creativestyle.de",
     "license": "OSL-3.0",
     "type": "magento2-module",
-    "require": {
-      "google/apiclient": "^2.0"
-    },
     "autoload": {
       "files": [
         "registration.php"
@@ -16,4 +13,3 @@
       }
     }
   }
-  
