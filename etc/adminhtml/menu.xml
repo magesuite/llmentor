@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="MageSuite_Llmentor::root"
+             title="LLMentor"
+             module="MageSuite_Llmentor"
+             parent="Magento_Catalog::catalog"
+             sortOrder="90"
+             resource="MageSuite_Llmentor::template"/>
+        <add id="MageSuite_Llmentor::template"
+             title="Configuration"
+             module="MageSuite_Llmentor"
+             parent="MageSuite_Llmentor::root"
+             sortOrder="100"
+             resource="MageSuite_Llmentor::template"
+             action="llmentor/template/index"/>
+    </menu>
+</config>

@@ -1,0 +1,54 @@
+<div id="llmentor-category-modal">
+    <div class="llmentor-category-extra__field" style="margin-bottom:1rem;">
+        <label for="llmentor-category-header"><?= $escaper->escapeHtml(__('Header')) ?></label>
+        <input type="text" id="llmentor-category-header" class="llmentor-category-extra__input" placeholder="<?= $escaper->escapeHtmlAttr(__('Header text')) ?>">
+    </div>
+    <div class="llmentor-category-select" id="llmentor-category-select-container">
+        <div class="llmentor-category-select__picker-section" id="llmentor-category-picker-section">
+            <div class="llmentor-category-select__toolbar">
+                <button type="button" class="llmentor-config-modal__btn llmentor-config-modal__btn--secondary llmentor-category-select__select-all" id="llmentor-category-select-all"><?= $escaper->escapeHtml(__('Select all')) ?></button>
+            </div>
+            <div class="llmentor-category-select__picker" id="llmentor-category-picker">
+                <div class="llmentor-category-select__chips" id="llmentor-category-chips"></div>
+                <div class="llmentor-category-select__dropdown">
+                    <div class="llmentor-category-select__search">
+                        <input type="text" id="llmentor-category-search" class="llmentor-category-select__search-input" placeholder="<?= $escaper->escapeHtmlAttr(__('Search categories...')) ?>">
+                    </div>
+                    <div class="llmentor-category-select__tree" id="llmentor-category-tree"></div>
+                </div>
+            </div>
+        </div>
+        <div class="llmentor-category-select__all" id="llmentor-category-all-view" style="display:none">
+            <span class="llmentor-category-select__all-label"><?= $escaper->escapeHtml(__('All categories')) ?></span>
+            <button type="button" class="llmentor-config-modal__btn llmentor-config-modal__btn--secondary llmentor-category-select__revert" id="llmentor-category-revert"><?= $escaper->escapeHtml(__('Select categories')) ?></button>
+        </div>
+    </div>
+    <div class="llmentor-category-extra" style="margin-top:1rem;padding-top:1rem;border-top:1px solid #e3e3e3;">
+        <div class="llmentor-category-extra__field">
+            <label for="llmentor-category-store"><?= $escaper->escapeHtml(__('Store for this block')) ?></label>
+            <select id="llmentor-category-store" class="llmentor-category-extra__select"></select>
+        </div>
+        <div class="llmentor-category-extra__field">
+            <label for="llmentor-category-type"><?= $escaper->escapeHtml(__('Type')) ?></label>
+            <select id="llmentor-category-type" class="llmentor-category-extra__select">
+                <option value="links"><?= $escaper->escapeHtml(__('Links')) ?></option>
+                <option value="block"><?= $escaper->escapeHtml(__('Block')) ?></option>
+            </select>
+        </div>
+        <div class="llmentor-category-template" id="llmentor-category-template-wrap" style="display:none;margin-top:1rem;">
+            <label><?= $escaper->escapeHtml(__('Template for rendering categories')) ?></label>
+            <p class="llmentor-category-template__hint"><?= $escaper->escapeHtml(__('Type text and insert parameters using the chips below (e.g. title: then insert category.name)')) ?></p>
+            <div class="llmentor-category-template__chips" id="llmentor-category-template-chips">
+                <button type="button" class="llmentor-category-template__chip" data-param="category.name">category.name</button>
+                <button type="button" class="llmentor-category-template__chip" data-param="category.url">category.url</button>
+                <button type="button" class="llmentor-category-template__chip" data-param="category.id">category.id</button>
+                <button type="button" class="llmentor-category-template__chip" data-param="category.description">category.description</button>
+                <button type="button" class="llmentor-category-template__chip" data-param="category.updated_at">category.updated_at</button>
+            </div>
+            <textarea id="llmentor-category-template" class="llmentor-category-extra__textarea" rows="8" placeholder="title: {{category.name}}
+url: {{category.url}}
+summary: {{category.description}}
+last_updated: {{category.updated_at}}"></textarea>
+        </div>
+    </div>
+</div>

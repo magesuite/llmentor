@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="llmentor.template.index" remove="true"/>
+        <referenceContainer name="content">
+        <block class="MageSuite\Llmentor\Block\Adminhtml\Template\Edit\ProductSearchUrl" name="llmentor.product.search.url">
+            <arguments>
+                <argument name="product_search_url" xsi:type="url" path="llmentor/template/productSearch"/>
+            </arguments>
+        </block>
+            <uiComponent name="llmentor_template_form"/>
+        </referenceContainer>
+        <referenceContainer name="page.main.actions">
+            <block class="Magento\Backend\Block\Store\Switcher" name="store_switcher">
+                <arguments>
+                    <argument name="use_confirm" xsi:type="string">1</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

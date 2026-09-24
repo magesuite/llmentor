@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="MageSuite\Llmentor\Api\TemplateRepositoryInterface"
+                type="MageSuite\Llmentor\Model\TemplateRepository"/>
+    <preference for="MageSuite\Llmentor\Api\Data\TemplateContentDataInterface"
+                type="MageSuite\Llmentor\Model\Data\TemplateContentData"/>
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="llmentor_generate_content" xsi:type="object">MageSuite\Llmentor\Console\Command\GenerateContent</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="MageSuite\Llmentor\Model\BlockGeneratorRegistry">
+        <arguments>
+            <argument name="generators" xsi:type="array">
+                <item name="paragraph" xsi:type="object">MageSuite\Llmentor\Block\Generator\Paragraph</item>
+                <item name="category_list" xsi:type="object">MageSuite\Llmentor\Block\Generator\CategoryList</item>
+                <item name="product_list" xsi:type="object">MageSuite\Llmentor\Block\Generator\ProductList</item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="llmentorResultPage" type="Magento\Framework\View\Result\Page">
+        <arguments>
+            <argument name="template" xsi:type="string">MageSuite_Llmentor::llmentor.phtml</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="llmentorResultPageFactory" type="Magento\Framework\View\Result\PageFactory">
+        <arguments>
+            <argument name="instanceName" xsi:type="string">llmentorResultPage</argument>
+        </arguments>
+    </virtualType>
+    <type name="MageSuite\Llmentor\Controller\Index\Index">
+        <arguments>
+            <argument name="resultPageFactory" xsi:type="object">llmentorResultPageFactory</argument>
+        </arguments>
+    </type>
+</config>

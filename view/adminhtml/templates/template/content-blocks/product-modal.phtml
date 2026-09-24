@@ -1,0 +1,53 @@
+<div id="llmentor-product-modal">
+    <div class="llmentor-product-extra" style="margin-top:0;padding-top:0;border-top:none;">
+        <div class="llmentor-product-extra__field">
+            <label for="llmentor-product-header"><?= $escaper->escapeHtml(__('Header')) ?></label>
+            <input type="text" id="llmentor-product-header" class="llmentor-category-extra__input" placeholder="<?= $escaper->escapeHtmlAttr(__('Header text')) ?>">
+        </div>
+    </div>
+    <div class="llmentor-product-conditions" style="margin-top:1rem;padding-top:1rem;border-top:1px solid #e3e3e3;">
+        <div class="llmentor-product-conditions__header">
+            <label><?= $escaper->escapeHtml(__('Conditions')) ?></label>
+            <p class="llmentor-product-conditions__hint"><?= $escaper->escapeHtml(__('Match products where:')) ?></p>
+            <div class="llmentor-product-conditions__aggregator">
+                <label class="llmentor-product-conditions__aggregator-opt">
+                    <input type="radio" name="llmentor-product-aggregator" value="all" checked> <?= $escaper->escapeHtml(__('ALL')) ?>
+                </label>
+                <label class="llmentor-product-conditions__aggregator-opt">
+                    <input type="radio" name="llmentor-product-aggregator" value="any"> <?= $escaper->escapeHtml(__('ANY')) ?>
+                </label>
+                <span><?= $escaper->escapeHtml(__('of these conditions are TRUE')) ?></span>
+            </div>
+        </div>
+        <div class="llmentor-product-conditions__list" id="llmentor-product-conditions-list"></div>
+        <button type="button" class="llmentor-config-modal__btn llmentor-config-modal__btn--secondary llmentor-product-conditions__add" id="llmentor-product-conditions-add">+ <?= $escaper->escapeHtml(__('Add condition')) ?></button>
+    </div>
+    <div class="llmentor-product-extra" style="margin-top:1rem;padding-top:1rem;border-top:1px solid #e3e3e3;">
+        <div class="llmentor-product-extra__field">
+            <label for="llmentor-product-store"><?= $escaper->escapeHtml(__('Store for this block')) ?></label>
+            <select id="llmentor-product-store" class="llmentor-category-extra__select"></select>
+        </div>
+        <div class="llmentor-product-extra__field">
+            <label for="llmentor-product-type"><?= $escaper->escapeHtml(__('Type')) ?></label>
+            <select id="llmentor-product-type" class="llmentor-category-extra__select">
+                <option value="links"><?= $escaper->escapeHtml(__('Links')) ?></option>
+                <option value="block"><?= $escaper->escapeHtml(__('Block')) ?></option>
+            </select>
+        </div>
+        <div class="llmentor-product-template" id="llmentor-product-template-wrap" style="display:none;margin-top:1rem;">
+            <label><?= $escaper->escapeHtml(__('Template for rendering products')) ?></label>
+            <p class="llmentor-category-template__hint"><?= $escaper->escapeHtml(__('Type text and insert parameters using the chips below (e.g. name: then insert product.name)')) ?></p>
+            <div class="llmentor-category-template__chips" id="llmentor-product-template-chips">
+                <button type="button" class="llmentor-category-template__chip" data-param="product.id">product.id</button>
+                <button type="button" class="llmentor-category-template__chip" data-param="product.name">product.name</button>
+                <button type="button" class="llmentor-category-template__chip" data-param="product.sku">product.sku</button>
+                <button type="button" class="llmentor-category-template__chip" data-param="product.url">product.url</button>
+                <button type="button" class="llmentor-category-template__chip" data-param="product.categories">product.categories</button>
+                <button type="button" class="llmentor-category-template__chip" data-param="product.short_description">product.short_description</button>
+                <button type="button" class="llmentor-category-template__chip" data-param="product.created_at">product.created_at</button>
+                <button type="button" class="llmentor-category-template__chip" data-param="product.updated_at">product.updated_at</button>
+            </div>
+            <textarea id="llmentor-product-template" class="llmentor-category-extra__textarea" rows="8" placeholder="name: {{product.name}}&#10;sku: {{product.sku}}&#10;categories: {{product.categories}}&#10;description: {{product.short_description}}"></textarea>
+        </div>
+    </div>
+</div>
